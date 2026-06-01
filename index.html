@@ -6,6 +6,7 @@
     <title>Bored Lab</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <main class="lab-shell">
       <section class="hero" aria-labelledby="site-title">
@@ -27,128 +28,88 @@
           <p class="tagline">Tiny satisfying things for bored minds</p>
 
           <button id="boredButton" class="primary-button" type="button">
-            I'm bored
+            Surprise me
           </button>
+
+          <div class="game-selector" aria-label="Choose a Bored Lab game">
+            <p class="selector-label">Choose an experiment</p>
+            <div id="gameSelector" class="selector-grid"></div>
+          </div>
         </div>
       </section>
 
       <section id="activityResult" class="activity-panel" hidden>
-        <p class="activity-label">Try this:</p>
+        <p class="activity-label">Now playing:</p>
         <h2 id="activityName"></h2>
         <p id="activityDescription"></p>
 
-        <div id="bubbleGame" class="bubble-game" hidden>
+        <div id="bubbleGame" class="game" hidden>
           <div class="game-topbar">
             <p class="score-pill">Time: <span id="bubbleTime">0.00s</span></p>
             <p class="score-pill">Best: <span id="bubbleBestTime">--</span></p>
-            <button id="resetBubbleButton" class="small-button" type="button">
-              Reset
-            </button>
+            <button id="resetBubbleButton" class="small-button" type="button">Reset</button>
           </div>
 
-          <div
-            id="bubbleArea"
-            class="bubble-area"
-            aria-label="Bubble Popper game area"
-          ></div>
+          <div id="bubbleArea" class="bubble-area" aria-label="Bubble Popper game area"></div>
         </div>
 
-        <div id="gravityGame" class="gravity-game" hidden>
+        <div id="gravityGame" class="game" hidden>
           <div class="game-topbar">
             <p class="score-pill">Balls: <span id="ballCount">0</span></p>
             <div class="game-buttons">
-              <button id="dropBallButton" class="small-button drop-button" type="button">
-                Drop Ball
-              </button>
-              <button id="clearBallsButton" class="small-button" type="button">
-                Clear
-              </button>
+              <button id="dropBallButton" class="small-button drop-button" type="button">Drop Ball</button>
+              <button id="clearBallsButton" class="small-button" type="button">Clear</button>
             </div>
           </div>
 
-          <div
-            id="gravityArea"
-            class="gravity-area"
-            aria-label="Gravity Balls game area"
-          ></div>
+          <div id="gravityArea" class="gravity-area" aria-label="Gravity Balls game area"></div>
         </div>
 
-        <div id="orbitGame" class="orbit-game" hidden>
-          <div class="game-topbar">
-            <p class="score-pill">Planets: <span id="planetCount">0</span></p>
-            <div class="game-buttons">
-              <button id="clearSpaceButton" class="small-button" type="button">
-                Clear Space
-              </button>
-            </div>
-          </div>
-
-          <div
-            id="orbitArea"
-            class="orbit-area"
-            aria-label="Orbit Lab game area"
-          ></div>
-        </div>
-
-        <div id="particleGame" class="particle-game" hidden>
+        <div id="particleGame" class="game" hidden>
           <div class="game-topbar">
             <p class="score-pill">Particles: <span id="particleCount">0</span></p>
-            <button id="clearParticlesButton" class="small-button" type="button">
-              Clear
-            </button>
+            <button id="clearParticlesButton" class="small-button" type="button">Clear</button>
           </div>
 
-          <canvas
-            id="particleCanvas"
-            class="particle-canvas"
-            aria-label="Particle Trail drawing area"
-          ></canvas>
+          <canvas id="particleCanvas" class="particle-canvas" aria-label="Particle Trail drawing area"></canvas>
         </div>
 
-        <div id="stackerGame" class="stacker-game" hidden>
+        <div id="stackerGame" class="game" hidden>
           <div class="game-topbar">
             <p class="score-pill">Height: <span id="stackerScore">0</span></p>
             <div class="game-buttons">
-              <button id="dropStackerButton" class="small-button drop-button" type="button">
-                Drop
-              </button>
-              <button id="resetStackerButton" class="small-button" type="button">
-                Reset
-              </button>
+              <button id="dropStackerButton" class="small-button drop-button" type="button">Drop</button>
+              <button id="resetStackerButton" class="small-button" type="button">Reset</button>
             </div>
           </div>
 
-          <div
-            id="stackerArea"
-            class="stacker-area"
-            aria-label="Block Stacker game area"
-          >
-            <p id="stackerStatus" class="stacker-status"></p>
+          <div id="stackerArea" class="stacker-area" aria-label="Block Stacker game area">
+            <p id="stackerStatus" class="stacker-status">Line it up</p>
           </div>
         </div>
 
-        <div id="colorGame" class="color-game" hidden>
+        <div id="colorGame" class="game" hidden>
           <div class="game-topbar">
             <p class="score-pill">Clicks: <span id="colorClickCount">0</span></p>
-            <button id="resetColorButton" class="small-button" type="button">
-              Reset
-            </button>
+            <button id="resetColorButton" class="small-button" type="button">Reset</button>
           </div>
 
-          <button
-            id="colorClickArea"
-            class="color-click-area"
-            type="button"
-            aria-label="Color Clicker play area"
-          >
+          <button id="colorClickArea" class="color-click-area" type="button" aria-label="Color Clicker play area">
             Color Clicker
           </button>
         </div>
 
+        <div id="orbitGame" class="game" hidden>
+          <div class="game-topbar">
+            <p class="score-pill">Planets: <span id="planetCount">0</span></p>
+            <button id="clearSpaceButton" class="small-button" type="button">Clear Space</button>
+          </div>
+
+          <div id="orbitArea" class="orbit-area" aria-label="Orbit Lab game area"></div>
+        </div>
+
         <div class="activity-actions">
-          <button id="tryAnotherButton" class="secondary-button" type="button">
-            Try another
-          </button>
+          <button id="tryAnotherButton" class="secondary-button" type="button">Surprise me again</button>
         </div>
       </section>
     </main>
