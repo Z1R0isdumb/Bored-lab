@@ -1,0 +1,697 @@
+:root {
+  --ink: #f4f7fb;
+  --muted: #8e99ad;
+  --panel: rgba(16, 18, 24, 0.84);
+  --panel-strong: rgba(22, 25, 34, 0.94);
+  --line: rgba(255, 255, 255, 0.1);
+  --cyan: #42f5d7;
+  --pink: #ff4f8b;
+  --yellow: #f7c948;
+  --green: #7cff6b;
+  --violet: #9b7cff;
+  --shadow: 0 28px 90px rgba(0, 0, 0, 0.48);
+  --glow-cyan: 0 0 34px rgba(66, 245, 215, 0.2);
+}
+
+@property --color-a {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #42f5d7;
+}
+
+@property --color-b {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #9b7cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(135deg, #040405 0%, #101116 48%, #07080b 100%);
+  background-size: 34px 34px, 34px 34px, 100% 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.lab-shell {
+  width: min(100%, 900px);
+  display: grid;
+  gap: 18px;
+}
+
+body.orbit-mode .lab-shell {
+  width: min(100%, 1120px);
+}
+
+.hero,
+.activity-panel {
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), transparent 36%),
+    var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.hero {
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 42px;
+  padding: 56px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    var(--glow-cyan);
+}
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  transform: rotate(-4deg);
+}
+
+.visual-grid span {
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 34px rgba(0, 0, 0, 0.32);
+  animation: floatTile 4s ease-in-out infinite;
+}
+
+.visual-grid span:nth-child(1),
+.visual-grid span:nth-child(8) {
+  background: linear-gradient(145deg, rgba(66, 245, 215, 0.9), rgba(66, 245, 215, 0.18));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 26px rgba(66, 245, 215, 0.24);
+}
+
+.visual-grid span:nth-child(2),
+.visual-grid span:nth-child(6) {
+  background: linear-gradient(145deg, rgba(247, 201, 72, 0.9), rgba(247, 201, 72, 0.16));
+  animation-delay: 0.4s;
+}
+
+.visual-grid span:nth-child(3),
+.visual-grid span:nth-child(5) {
+  background: linear-gradient(145deg, rgba(255, 79, 139, 0.9), rgba(255, 79, 139, 0.16));
+  animation-delay: 0.8s;
+}
+
+.visual-grid span:nth-child(4),
+.visual-grid span:nth-child(9) {
+  background: linear-gradient(145deg, rgba(124, 255, 107, 0.86), rgba(124, 255, 107, 0.14));
+  animation-delay: 1.2s;
+}
+
+.visual-grid span:nth-child(7) {
+  background: linear-gradient(145deg, rgba(155, 124, 255, 0.88), rgba(155, 124, 255, 0.16));
+  animation-delay: 1.6s;
+}
+
+.eyebrow,
+.activity-label {
+  margin: 0 0 14px;
+  color: var(--cyan);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(4rem, 11vw, 6.8rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-shadow: 0 0 32px rgba(66, 245, 215, 0.15);
+}
+
+.tagline {
+  max-width: 420px;
+  margin: 22px 0 34px;
+  color: var(--muted);
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  line-height: 1.45;
+}
+
+button {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+button:focus-visible {
+  outline: 4px solid rgba(66, 245, 215, 0.24);
+  outline-offset: 4px;
+}
+
+.primary-button {
+  min-width: 210px;
+  min-height: 64px;
+  padding: 18px 30px;
+  background:
+    linear-gradient(135deg, rgba(66, 245, 215, 0.95), rgba(155, 124, 255, 0.88));
+  box-shadow:
+    0 16px 34px rgba(66, 245, 215, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  color: #050608;
+  font-size: 1.12rem;
+}
+
+.primary-button:hover {
+  box-shadow:
+    0 20px 44px rgba(66, 245, 215, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.secondary-button {
+  min-height: 48px;
+  padding: 13px 22px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.small-button {
+  min-height: 42px;
+  padding: 10px 18px;
+  background: rgba(155, 124, 255, 0.14);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.drop-button {
+  background: rgba(124, 255, 107, 0.14);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.activity-panel {
+  padding: 34px;
+  border-radius: 20px;
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.activity-panel h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0;
+}
+
+.activity-panel p {
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+#activityDescription {
+  margin: 12px 0 24px;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.activity-actions {
+  margin-top: 24px;
+}
+
+.bubble-game,
+.gravity-game,
+.orbit-game,
+.particle-game,
+.stacker-game,
+.color-game {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.score-pill {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.game-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bubble-area,
+.gravity-area,
+.orbit-area,
+.particle-canvas,
+.stacker-area,
+.color-click-area {
+  position: relative;
+  min-height: 300px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.bubble-area {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(145deg, #11141c, #080a0f);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+  box-shadow: inset 0 0 34px rgba(66, 245, 215, 0.08);
+}
+
+.gravity-area {
+  min-height: 330px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.04) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 2px, transparent 2px),
+    linear-gradient(180deg, #121620 0%, #080a0f 100%);
+  background-size: 34px 34px, 34px 34px, 100% 100%;
+  box-shadow: inset 0 0 42px rgba(155, 124, 255, 0.08);
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.orbit-area {
+  min-height: clamp(440px, 58vh, 620px);
+  background:
+    radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.75) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.48) 0 1px, transparent 2px),
+    radial-gradient(circle at 42% 72%, rgba(255, 255, 255, 0.58) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 68%, rgba(255, 255, 255, 0.42) 0 1px, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgba(66, 245, 215, 0.08), transparent 42%),
+    linear-gradient(180deg, #070910 0%, #030409 100%);
+  background-size: 180px 160px, 230px 210px, 260px 240px, 210px 190px, 100% 100%, 100% 100%;
+  box-shadow:
+    inset 0 0 54px rgba(66, 245, 215, 0.08),
+    inset 0 0 92px rgba(155, 124, 255, 0.08);
+  cursor: crosshair;
+  overscroll-behavior: contain;
+  touch-action: none;
+  user-select: none;
+}
+
+.particle-canvas {
+  width: 100%;
+  height: 330px;
+  display: block;
+  background:
+    radial-gradient(circle at 24% 24%, rgba(66, 245, 215, 0.12), transparent 26%),
+    radial-gradient(circle at 74% 78%, rgba(255, 79, 139, 0.1), transparent 30%),
+    linear-gradient(145deg, #0a0d14, #05060a);
+  box-shadow: inset 0 0 44px rgba(66, 245, 215, 0.08);
+  cursor: crosshair;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.stacker-area {
+  width: min(100%, 380px);
+  min-height: 430px;
+  margin: 0 auto;
+  border-color: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 50% 100%, rgba(124, 255, 107, 0.12), transparent 42%),
+    linear-gradient(180deg, #0d111a, #06070b);
+  background-size: 30px 30px, 30px 30px, 100% 100%, 100% 100%;
+  box-shadow: inset 0 0 42px rgba(124, 255, 107, 0.08);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.stacker-block {
+  position: absolute;
+  height: var(--block-height);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 32%),
+    var(--block-color);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 22px rgba(66, 245, 215, 0.14),
+    0 10px 20px rgba(0, 0, 0, 0.28);
+  transform: translate(var(--block-x), var(--block-y));
+  transition: none;
+}
+
+.stacker-status {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(5, 6, 10, 0.64);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.color-click-area {
+  width: 100%;
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at var(--color-x, 50%) var(--color-y, 50%), rgba(255, 255, 255, 0.22), transparent 20%),
+    linear-gradient(135deg, var(--color-a, #42f5d7), var(--color-b, #9b7cff));
+  box-shadow:
+    inset 0 0 62px rgba(0, 0, 0, 0.28),
+    0 0 34px rgba(66, 245, 215, 0.12);
+  color: #050608;
+  font-size: clamp(2.4rem, 8vw, 4.8rem);
+  font-weight: 900;
+  isolation: isolate;
+  text-align: center;
+  touch-action: manipulation;
+  transition:
+    background 360ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.color-click-area:hover {
+  transform: none;
+  box-shadow:
+    inset 0 0 62px rgba(0, 0, 0, 0.24),
+    0 0 44px rgba(66, 245, 215, 0.18);
+}
+
+.color-ripple {
+  position: absolute;
+  left: var(--ripple-x);
+  top: var(--ripple-y);
+  width: var(--ripple-size);
+  height: var(--ripple-size);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: colorRipple 620ms ease-out forwards;
+}
+
+.bubble {
+  position: absolute;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.9), transparent 25%),
+    var(--bubble-color);
+  box-shadow:
+    inset -8px -10px 18px rgba(0, 0, 0, 0.22),
+    0 0 24px rgba(66, 245, 215, 0.14),
+    0 12px 24px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  animation: none;
+  transition:
+    box-shadow 90ms ease,
+    filter 90ms ease;
+}
+
+.bubble:focus-visible {
+  outline: 4px solid rgba(66, 245, 215, 0.24);
+  outline-offset: 3px;
+}
+
+.bubble:hover {
+  transform: none;
+  filter: brightness(1.08);
+}
+
+.bubble.popped {
+  pointer-events: none;
+  display: none;
+}
+
+.gravity-ball {
+  position: absolute;
+  width: var(--ball-size);
+  height: var(--ball-size);
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.9), transparent 24%),
+    var(--ball-color);
+  box-shadow:
+    inset -9px -11px 18px rgba(0, 0, 0, 0.22),
+    0 0 24px rgba(155, 124, 255, 0.12),
+    0 14px 22px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  transition: none;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.gravity-ball.dragging {
+  cursor: grabbing;
+  filter: saturate(1.12);
+  box-shadow:
+    inset -9px -11px 18px rgba(0, 0, 0, 0.22),
+    0 0 34px rgba(66, 245, 215, 0.26),
+    0 18px 28px rgba(0, 0, 0, 0.38);
+  z-index: 2;
+}
+
+.gravity-ball:focus-visible {
+  outline: 4px solid rgba(66, 245, 215, 0.24);
+  outline-offset: 3px;
+}
+
+.orbit-planet {
+  position: absolute;
+  width: var(--planet-size);
+  height: var(--planet-size);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), transparent 18%),
+    radial-gradient(circle at 65% 72%, rgba(0, 0, 0, 0.22), transparent 36%),
+    var(--planet-color);
+  box-shadow:
+    inset -12px -14px 24px rgba(0, 0, 0, 0.32),
+    0 0 var(--planet-glow) var(--planet-color),
+    0 14px 28px rgba(0, 0, 0, 0.34);
+  pointer-events: none;
+  will-change: transform;
+  z-index: 2;
+}
+
+.orbit-planet.growing {
+  border-color: rgba(66, 245, 215, 0.55);
+  opacity: 0.9;
+  box-shadow:
+    inset -12px -14px 24px rgba(0, 0, 0, 0.28),
+    0 0 34px rgba(66, 245, 215, 0.28),
+    0 0 70px rgba(155, 124, 255, 0.2);
+}
+
+.orbit-aim-line {
+  position: absolute;
+  left: var(--aim-x);
+  top: var(--aim-y);
+  width: var(--aim-length);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(66, 245, 215, 0.12), rgba(66, 245, 215, 0.86));
+  box-shadow: 0 0 18px rgba(66, 245, 215, 0.22);
+  pointer-events: none;
+  transform: rotate(var(--aim-angle));
+  transform-origin: left center;
+  z-index: 1;
+}
+
+.orbit-aim-line::after {
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid rgba(66, 245, 215, 0.86);
+  border-right: 2px solid rgba(66, 245, 215, 0.86);
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.crash-effect {
+  position: absolute;
+  width: var(--crash-size);
+  height: var(--crash-size);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72), rgba(66, 245, 215, 0.28) 36%, transparent 68%);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: crashPulse 520ms ease-out forwards;
+  z-index: 3;
+}
+
+@keyframes floatTile {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes crashPulse {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+}
+
+@keyframes colorRipple {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.18);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 16px;
+    place-items: start center;
+  }
+
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 34px 22px;
+    border-radius: 22px;
+  }
+
+  .visual-grid {
+    max-width: 280px;
+    order: -1;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+
+  .activity-panel {
+    padding: 26px 22px;
+  }
+
+  .game-topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .score-pill,
+  .small-button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .game-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .bubble-area,
+  .gravity-area,
+  .orbit-area,
+  .particle-canvas,
+  .stacker-area,
+  .color-click-area {
+    min-height: 260px;
+  }
+
+  .orbit-area {
+    min-height: 340px;
+  }
+
+  .particle-canvas {
+    height: 280px;
+  }
+
+  .stacker-area,
+  .color-click-area {
+    min-height: 300px;
+  }
+
+  .stacker-area {
+    width: 100%;
+    min-height: 360px;
+  }
+}
